@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galerie | Pulsa NFC</title>
+  <meta name="description" content="Découvrez les plaques NFC Pulsa : avis Google, menu, Instagram.">
+  <meta name="theme-color" content="#2E6082">
+
+  <link rel="icon" href="favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <img src="images/icon.png" alt="">
+      <div class="brand-text">pulsa<span>.</span></div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="galerie.html">Produits</a></li>
+        <li><a href="galerie.html">Galerie</a></li>
+        <li><a href="#abonnements">Abonnements</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="contact.html">Nous écrire</a>
+  </div>
+</header>
+
+<main>
+  <section class="no-top" style="padding-top:72px">
+    <div class="container">
+      <div class="eyebrow">Galerie</div>
+      <h1 style="font-size:clamp(2rem,4vw,2.8rem);margin:12px 0">Nos plaques en situation</h1>
+      <p class="lead">Découvrez nos modèles. Pour ajouter une photo, ajoutez un bloc dans la liste GALERIE ci-dessous.</p>
+
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- Abonnements (généré depuis les données ci-dessous) -->
+  <section id="abonnements" class="sectors">
+    <div class="container">
+      <div class="eyebrow">Abonnements</div>
+      <h2>Suivez vos résultats</h2>
+      <p class="lead">En option, pour suivre vos scans et modifier vos liens sans repasser par nous.</p>
+      <div class="subs" id="subs-grid"></div>
+      <p class="note">Tarifs indicatifs, hors taxes. À confirmer avant la mise en ligne.</p>
+    </div>
+  </section>
+
+  <section class="sectors" style="text-align:center">
+    <div class="container">
+      <h2>Vous voulez la même plaque pour votre commerce ?</h2>
+      <p class="lead" style="margin:0 auto 24px">Dites-nous votre activité, nous revenons vers vous sous 48 h.</p>
+      <a class="btn btn-primary" href="contact.html">Nous écrire</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container row">
+    <div>© 2026 Pulsa NFC. Tous droits réservés.</div>
+    <div>
+      <a href="#">Mentions légales</a> ·
+      <a href="#">Confidentialité</a> ·
+      <a href="#">CGV</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   GALERIE : un bloc par photo. Ajoutez, modifiez ou supprimez ici.
+   - src : chemin de l'image (ex. "images/plaque-menu.jpg")
+   - title : nom affiché sous la photo
+   - subtitle : précision facultative
+   ===================================================================== */
+const GALERIE = [
+  { src: "https://i.postimg.cc/g2HQmDhk/plaque-google.jpg", title: "Plaque avis Google", subtitle: "Un geste, un avis" },
+  { src: "images/plaque.menu.jpg",        title: "Plaque menu",        subtitle: "Votre carte, sans application" },
+  { src: "https://i.postimg.cc/BnBk4gFn/plaque-instagram.jpg",   title: "Plaque Instagram",   subtitle: "Suivez-nous en un geste" }
+];
+
+const SUBSCRIPTIONS = [
+  {
+    name: "Essentiel",
+    price: 0,
+    period: "Sans abonnement",
+    description: "Votre plaque fonctionne sans abonnement.",
+    features: ["Lien configuré à l'installation", "Test sur place"]
+  },
+  {
+    name: "Suivi",
+    price: 8,
+    period: "/ mois",
+    description: "Pour suivre vos scans et modifier vos liens.",
+    features: ["Statistiques de scans", "Modification des liens", "Support par e-mail"],
+    featured: true
+  }
+];
+
+
+/* Rendu abonnements */
+function renderSubscriptions() {
+  document.getElementById("subs-grid").innerHTML = SUBSCRIPTIONS.map(s => `
+    <div class="sub ${s.featured ? "featured" : ""}">
+      <h3>${s.name}</h3>
+      <div class="price">${s.price === 0 ? "0 €" : s.price + " €"} <small>${s.period}</small></div>
+      <p class="desc">${s.description}</p>
+      <ul>${s.features.map(f => `<li>${f}</li>`).join("")}</ul>
+      <a class="btn ${s.featured ? "btn-primary" : "btn-ghost"} btn-block" href="contact.html?abonnement=${encodeURIComponent(s.name)}">Choisir</a>
+    </div>`).join("");
+}
+
+renderSubscriptions();
+
+/* Rendu galerie : ne pas modifier */
+document.getElementById("gallery").innerHTML = GALERIE.map(p => `
+  <figure>
+    <img src="${p.src}" alt="${p.title}" loading="lazy">
+    <figcaption>${p.title}${p.subtitle ? `<small>${p.subtitle}</small>` : ""}</figcaption>
+  </figure>`).join("");
+</script>
+
+</body>
+</html>
